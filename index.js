@@ -42,18 +42,16 @@ async function fetchMatchData() {
 
 // ─── Build Embed ──────────────────────────────────────────────────────────────
 function buildMatchEmbed(match) {
-  const lines = [
-    `• **CURRENT MATCH:** ${match.currentMap ?? '—'}`,
-    `• **TOTAL PLAYERS:** ${match.totalPlayers ?? '—'}`,
-    `• **TIME REMAINING:** ${match.timeRemaining ?? '—'}`,
-    `• **NEXT MATCH:** ${match.nextMap ?? '—'}`,
-    `• **LIVE STATS:** [SVII RCON](https://svii-stats.radicalgamingstats.com/)`,
-  ].join('\n');
-
   return new EmbedBuilder()
     .setColor(0xDC143C)
-    .setTitle('Match Overview')
-    .setDescription(lines)
+    .setTitle('SERVER LIVE STATUS')
+    .addFields(
+      { name: 'MAP', value: match.currentMap ?? '—', inline: false },
+      { name: 'PLAYERS', value: match.totalPlayers ?? '—', inline: true },
+      { name: 'REMAINING', value: match.timeRemaining ?? '—', inline: true },
+      { name: 'NEXT', value: match.nextMap ?? '—', inline: false },
+      { name: 'RCON', value: '[svii-stats.radicalgamingstats.com](https://svii-stats.radicalgamingstats.com/)', inline: false },
+    )
     .setImage('https://media.discordapp.net/attachments/1494655797005651999/1495979365098459206/Gemini_Generated_Image_ycslhwycslhwycsl.png?ex=69fca61a&is=69fb549a&hm=61d66c8b17678994138bda895bf4fc62645a1ea75a11ed959a907c944a53b0f8&=&format=webp&quality=lossless&width=2007&height=1120')
     .setFooter({ text: 'Last updated' })
     .setTimestamp();
